@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteos Salazar - Clon Editable</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #b91d1d; /* Color rojo similar al original */
+            --secondary-color: #000;
+            --accent-color: #f1c40f; /* Dorado para premios */
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section / Banner */
+        .hero-section {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.postimg.cc/X7mqn50q/5YKN36D6YFFJTFVGZYI27GA7DI.jpg');
+    /* ... resto del código ... */
+}
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Lista de Ofertas */
+        .offers-list {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .offer-item {
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+            font-weight: bold;
+        }
+        .offer-item:last-child { border-bottom: none; }
+        .offer-highlight { color: var(--accent-color); }
+
+        /* Premios */
+        .prizes-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Buscador de Boletos */
+        .ticket-selector {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .ticket-btn {
+            border: 1px solid #ccc;
+            background: #fff;
+            padding: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ticket-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .ticket-btn.selected {
+            background-color: var(--secondary-color);
+            color: var(--accent-color);
+            border-color: var(--secondary-color);
+        }
+
+        .ticket-btn.sold {
+            background-color: #e9ecef;
+            color: #adb5bd;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Botón Flotante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            line-height: 60px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-ticket-alt"></i> SORTEOS SINALOA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Métodos de Pago</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Verificar Boletos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="badge bg-success mb-3">¡PÁGINA VERIFICADA!</div>
+            <h1 class="main-title">BILLETIZA DE 100,000 PESOS</h1>
+            <h3>21 DE NOVIEMBRE 2025</h3>
+            <p class="lead">¡Participa y gana premios increíbles!</p>
+            <a href="#boletos" class="btn btn-lg btn-danger mt-3">COMPRAR BOLETOS AHORA</a>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-6">
+                
+                <div class="offers-list text-center">
+                    <h4 class="mb-3" style="color: var(--accent-color);">🔥 OPORTUNIDADES 🔥</h4>
+                    <div class="offer-item">1 BOLETO <span class="offer-highlight">$2</span></div>
+                    <div class="offer-item">2 BOLETOS <span class="offer-highlight">$4</span></div>
+                    <div class="offer-item">3 BOLETOS <span class="offer-highlight">$6</span></div>
+                    <div class="offer-item">4 BOLETOS <span class="offer-highlight">$8</span></div>
+                    <div class="offer-item">5 BOLETOS <span class="offer-highlight">$10</span></div>
+                </div>
+
+                <div class="prizes-section">
+                    <h3 class="text-danger text-center mb-4">🏆 LISTA DE PREMIOS</h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">🤑💵 <strong> PREMIO:</strong> 100,000 Pesos</li>
+                        
+                    </ul>
+                    <div class="alert alert-info mt-3 text-center">
+                        <small>Sorteo con Lotería Nacional el 28 de Noviembre 2025/
+                        60,000 EMISIONES</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-6" id="boletos">
+                <div class="ticket-selector">
+                    <h3 class="mb-3">🎫 ELIGE TUS NÚMEROS</h3>
+                    <p class="text-muted">Haz clic en los números que desees apartar.</p>
+                    
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Buscar número..." id="searchTicket">
+                        <button class="btn btn-outline-secondary" type="button">Buscar</button>
+                    </div>
+
+                    <div class="mb-3">
+                        <button class="btn btn-sm btn-outline-dark" onclick="generarAleatorio()">🍀 Máquina de la Suerte</button>
+                    </div>
+
+                    <div class="ticket-grid" id="ticketContainer">
+                        </div>
+
+                    <div id="purchaseForm" class="mt-4 text-start" style="display:none; border-top: 1px solid #eee; padding-top: 20px;">
+                        <h5>Resumen de tu Reserva</h5>
+                        <p>Boletos seleccionados: <span id="selectedCount">0</span></p>
+                        <div class="mb-3">
+                            <label class="form-label">Nombre Completo</label>
+                            <input type="text" class="form-control" placeholder="Tu nombre">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">WhatsApp</label>
+                            <input type="tel" class="form-control" placeholder="(000) 000-0000">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Estado</label>
+                            <select class="form-select">
+                                <option>Sinaloa</option>
+                                <option>Sonora</option>
+                                <option>Jalisco</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-success w-100 btn-lg">APARTAR BOLETOS</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <p>&copy; 2025 Sorteos Sinaloa. Todos los derechos reservados.</p>
+        <small>Sitio desarrollado con tecnología Lotto Digital </small>
+    </footer>
+
+    <a href="https://wa.me/526682219751" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Configuración
+        const totalTickets = 60000; // Puedes cambiar esto a 60000 o lo que necesites
+        const ticketContainer = document.getElementById('ticketContainer');
+        const purchaseForm = document.getElementById('purchaseForm');
+        const selectedCountSpan = document.getElementById('selectedCount');
+        let selectedTickets = [];
+
+        // Generar boletos visuales
+        function initTickets() {
+            ticketContainer.innerHTML = '';
+            for (let i = 1; i <= totalTickets; i++) {
+                const btn = document.createElement('div');
+                btn.className = 'ticket-btn';
+                // Formato de número (00001, etc.)
+                const ticketNum = i.toString().padStart(5, '0');
+                btn.innerText = ticketNum;
+                
+                // Simular algunos vendidos
+                if (Math.random() < 0.1) { 
+                    btn.classList.add('sold');
+                    btn.title = "Vendido";
+                } else {
+                    btn.onclick = () => toggleTicket(btn, ticketNum);
+                }
+                
+                ticketContainer.appendChild(btn);
+            }
+        }
+
+        // Seleccionar/Deseleccionar boleto
+        function toggleTicket(element, number) {
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                selectedTickets = selectedTickets.filter(t => t !== number);
+            } else {
+                element.classList.add('selected');
+                selectedTickets.push(number);
+            }
+            updateForm();
+        }
+
+        // Actualizar formulario
+        function updateForm() {
+            selectedCountSpan.innerText = selectedTickets.length;
+            if (selectedTickets.length > 0) {
+                purchaseForm.style.display = 'block';
+            } else {
+                purchaseForm.style.display = 'none';
+            }
+        }
+
+        // Función "Máquina de la suerte"
+        function generarAleatorio() {
+            // Limpiar selección previa
+            document.querySelectorAll('.ticket-btn.selected').forEach(b => b.classList.remove('selected'));
+            selectedTickets = [];
+            
+            // Seleccionar 5 al azar
+            const available = document.querySelectorAll('.ticket-btn:not(.sold)');
+            for(let i=0; i<5; i++) {
+                const randomBtn = available[Math.floor(Math.random() * available.length)];
+                randomBtn.click();
+            }
+        }
+
+        // Iniciar
+        initTickets();
+ //
+// Pega esto antes de 
+function finalizarCompra() {
+    // 1. Obtenemos los datos
+    let boletos = selectedTickets.join(', ');
+    let nombre = document.querySelector('input[placeholder="Tu nombre"]').value;
+    let estado = document.querySelector('select').value;
+    
+    if(selectedTickets.length === 0) {
+        alert("Por favor selecciona al menos un boleto.");
+        return;
+    }
+    
+    if(nombre === "") {
+        alert("Escribe tu nombre para apartar.");
+        return;
+    }
+
+    // 2. TU NÚMERO DE WHATSAPP (Cámbialo aquí)
+    let miNumero = "526682219751"; // Pon tu número con lada (sin +)
+
+    // 3. Creamos el mensaje
+    let mensaje = `*Hola Sorteos Sinaloa😊.*
+    
+     *☘️Quiero apartar los boletos☘️:* ${boletos}✅️. 
+    
+    *NOMBRE:* ${nombre}  
+   *ESTADO:* ${estado}.
+   
+   
+   *💳CUENTAS DE PAGO💳:*`;
+    
+    // 4. Abrimos WhatsApp
+    let url = `https://wa.me/${miNumero}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+}
+
+// Asignar esta función al botón verde de "APARTAR BOLETOS"
+// Busca en el HTML el botón que dice "APARTAR BOLETOS" y agrégale: onclick="finalizarCompra()"
+// O usa esta línea automática:
+document.querySelector('.btn-success').setAttribute('onclick', 'finalizarCompra()');
+
+
+
+
+  
+   </script>
+</body>
+</html>
